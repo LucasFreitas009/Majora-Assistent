@@ -2,6 +2,9 @@ package br.com.majora.assistent;
 
 import br.com.majora.assistent.service.chat.ChatService;
 import br.com.majora.assistent.service.cliServices.ProfileSelect;
+import br.com.majora.assistent.service.cliServices.display.CLIDisplay;
+import br.com.majora.assistent.service.cliServices.header.CLIHeader;
+import br.com.majora.assistent.service.cliServices.main.CLIMajora;
 import br.com.majora.assistent.service.voice.VoiceService;
 import br.com.majora.assistent.service.cliServices.MajoraCLI;
 import org.springframework.boot.CommandLineRunner;
@@ -13,11 +16,13 @@ public class AssistentApplication implements CommandLineRunner {
 	final VoiceService voiceService;
 	final ChatService chatService;
 	final MajoraCLI cli;
+	final CLIMajora majoraMain;
 
-	public AssistentApplication(VoiceService voiceService, ChatService chatService, MajoraCLI cli) {
+	public AssistentApplication(VoiceService voiceService, ChatService chatService, MajoraCLI cli, CLIHeader header, CLIDisplay display, CLIMajora majoraMain) {
 		this.voiceService = voiceService;
 		this.chatService = chatService;
 		this.cli = cli;
+		this.majoraMain = majoraMain;
 	}
 
 	public static void main(String[] args) {
@@ -37,11 +42,16 @@ public class AssistentApplication implements CommandLineRunner {
 		String model = cli.menu();
 		boolean chatOrVoice = cli.chatOrVoice();
 
+		majoraMain.start();
+
+		/*
+
 		if(chatOrVoice) {
 			chatService.startChat(model, cli::userLog, cli::isEmpty);
 		} else {
 			voiceService.startListening(model, cli::userLog, cli::isEmpty);
 		}
+		 */
 
 	}
 }
