@@ -14,6 +14,7 @@ import org.jline.keymap.KeyMap;
 import org.jline.terminal.Attributes;
 import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedString;
+import org.jline.utils.AttributedStyle;
 import org.jline.utils.Display;
 import org.jline.utils.InfoCmp;
 import org.springframework.stereotype.Service;
@@ -47,6 +48,9 @@ public class CLIDisplay {
 
     private final Attributes originalAttributes;
     private boolean rawModeEnable = false;
+
+    private boolean processing;
+    private String errorMessage;
 
     private final ExecutorService displayExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService keyboardExecutor = Executors.newSingleThreadExecutor();
@@ -90,6 +94,14 @@ public class CLIDisplay {
         int headerHeight = headerLines.size();
         int inputHeight = 1;
 
+        if(processing) {
+            inputHeight++;
+        }
+
+        if(errorMessage != null) {
+            inputHeight++;
+        }
+
         int conversationHeight = Math.max(0, terminalHeight - headerHeight - inputHeight);
 
         List<AttributedString> visibleLines = getVisibleConversationLines(conversationLines, conversationHeight);
@@ -101,6 +113,14 @@ public class CLIDisplay {
 
         for(int i = 0; i < emptyLines; i++) {
             screen.add(new AttributedString(" "));
+        }
+
+        if(errorMessage != null) {
+            screen.add(new AttributedString(" Error: " + errorMessage, AttributedStyle.DEFAULT.foreground(AttributedStyle.RED).bold()));
+        }
+
+        if(processing) {
+            screen.add(new AttributedString((" Majora está processando...")));
         }
 
         screen.add(new AttributedString(" > " + input.getInput()));

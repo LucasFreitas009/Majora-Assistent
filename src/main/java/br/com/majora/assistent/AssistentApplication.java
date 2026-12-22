@@ -4,6 +4,7 @@ import br.com.majora.assistent.service.chat.ChatService;
 import br.com.majora.assistent.service.cliServices.ProfileSelect;
 import br.com.majora.assistent.service.cliServices.display.CLIDisplay;
 import br.com.majora.assistent.service.cliServices.header.CLIHeader;
+import br.com.majora.assistent.service.cliServices.initialization.CLIInitialization;
 import br.com.majora.assistent.service.cliServices.main.CLIMajora;
 import br.com.majora.assistent.service.voice.VoiceService;
 import br.com.majora.assistent.service.cliServices.MajoraCLI;
@@ -17,12 +18,14 @@ public class AssistentApplication implements CommandLineRunner {
 	final ChatService chatService;
 	final MajoraCLI cli;
 	final CLIMajora majoraMain;
+	final CLIInitialization initial;
 
-	public AssistentApplication(VoiceService voiceService, ChatService chatService, MajoraCLI cli, CLIHeader header, CLIDisplay display, CLIMajora majoraMain) {
+	public AssistentApplication(VoiceService voiceService, ChatService chatService, MajoraCLI cli, CLIHeader header, CLIDisplay display, CLIMajora majoraMain, CLIInitialization initial) {
 		this.voiceService = voiceService;
 		this.chatService = chatService;
 		this.cli = cli;
 		this.majoraMain = majoraMain;
+		this.initial = initial;
 	}
 
 	public static void main(String[] args) {
@@ -39,10 +42,12 @@ public class AssistentApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		//System.out.println(decision.decisionLoop("Crie dois arquivos para mim na pasta /home/lucas/projetos com os nomes teste1.txt e teste2.txt", "majora:latest"));
 
-		String model = cli.menu();
-		boolean chatOrVoice = cli.chatOrVoice();
+		//String model = cli.menu();
+		//boolean chatOrVoice = cli.chatOrVoice();
 
-		majoraMain.start();
+		initial.start();
+
+		//majoraMain.start();
 
 		/*
 
