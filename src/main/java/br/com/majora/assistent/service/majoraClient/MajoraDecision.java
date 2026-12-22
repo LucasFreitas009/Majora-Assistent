@@ -22,10 +22,10 @@ public class MajoraDecision {
         this.decisionLoop = decisionLoop;
     }
 
-    public void decision(String content, String modelLLM, MajoraUserLog log, MajoraCommandEmptyLog logCommandEmpty) {
+    public void decision(String content, String modelLLM) {
         CommandInstruction instruction = majoraService.send(content, modelLLM);
 
-        decisionLoop.decisionLoop(instruction, content, modelLLM, commandService, majoraService, mapper, log, logCommandEmpty);
+        decisionLoop.decisionLoop(instruction, content, modelLLM, commandService, majoraService, mapper);
 
     }
 }

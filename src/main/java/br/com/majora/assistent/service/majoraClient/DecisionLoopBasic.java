@@ -25,17 +25,8 @@ public class DecisionLoopBasic implements DecisionLoop{
     }
 
     @Override
-    public void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper, MajoraUserLog log, MajoraCommandEmptyLog logCommandEmpty) {
+    public void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper) {
         if(instruction.getAction().equalsIgnoreCase("noAction")) {
-            Thread response = logCommandEmpty.isEmpty(instruction.getContext());
-
-            try {
-                response.join();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-
             return;
         }
 
@@ -43,15 +34,7 @@ public class DecisionLoopBasic implements DecisionLoop{
 
         while(!instruction.getAction().equalsIgnoreCase("noAction")) {
             System.out.println(instruction.getAction());
-            instruction = executor.verifyActionBasic(instruction.getAction(), content, modelLLM, instruction, commandService, majoraService, mapper, log, logCommandEmpty);
-        }
-
-        Thread finalResponse = logCommandEmpty.isEmpty(instruction.getContext());
-
-        try {
-            finalResponse.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            instruction = executor.verifyActionBasic(instruction.getAction(), content, modelLLM, instruction, commandService, majoraService, mapper);
         }
     }
 }

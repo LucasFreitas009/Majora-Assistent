@@ -1,7 +1,6 @@
 package br.com.majora.assistent.service.majoraClient;
 
 import br.com.majora.assistent.model.request.commands.CommandInstruction;
-import br.com.majora.assistent.model.request.commands.CommandResult;
 import br.com.majora.assistent.model.response.OllamaModels;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;

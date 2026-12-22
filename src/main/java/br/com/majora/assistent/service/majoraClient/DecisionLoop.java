@@ -9,6 +9,6 @@ import tools.jackson.databind.ObjectMapper;
 
 public interface DecisionLoop {
 
-    void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper, MajoraUserLog log, MajoraCommandEmptyLog logCommandEmpty);
+    void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper);
 
 }

@@ -31,26 +31,17 @@ public class DecisionLoopMemory implements DecisionLoop{
     }
 
     @Override
-    public void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper, MajoraUserLog log, MajoraCommandEmptyLog logCommandEmpty) {
+    public void decisionLoop(CommandInstruction instruction, String content, String modelLLM, CommandService commandService, MajoraService majoraService, ObjectMapper mapper) {
         Interactions interaction = new Interactions();
 
 
         if(instruction.getAction().equalsIgnoreCase("noAction")) {
-            Thread response = logCommandEmpty.isEmpty(instruction.getContext());
-
-            try {
-                response.join();
 
                 interaction.setUserContext(content);
                 interaction.setTime(LocalDateTime.now(ZoneId.of("America/Sao_Paulo")));
 
                 majoraMemory.saveInteractions(interaction);
                 majoraMemory.saveEvents(new Events("Nenhum comando executado.", null, null, true, instruction.getContext(),LocalDateTime.now(ZoneId.of("America/Sao_Paulo")),interaction));
-
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
 
             return;
         }
@@ -61,15 +52,7 @@ public class DecisionLoopMemory implements DecisionLoop{
         majoraMemory.saveInteractions(interaction);
 
         while(!instruction.getCommand().isEmpty()) {
-            instruction = executor.verifyActionMemory(instruction.getAction(), content, databaseExecuteQuery,commandService, instruction, majoraMemory, interaction, majoraService, log, logCommandEmpty,mapper, modelLLM);
-        }
-
-        Thread finalResponse = logCommandEmpty.isEmpty(instruction.getContext());
-
-        try {
-            finalResponse.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            instruction = executor.verifyActionMemory(instruction.getAction(), content, databaseExecuteQuery, commandService, instruction, majoraMemory, interaction, majoraService, mapper, modelLLM);
         }
     }
 }
