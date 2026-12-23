@@ -93,7 +93,7 @@ public class SpeechRecognitionService implements AudioChunkHandler {
                 System.out.print("\n[EXECUTANDO COMANDO]: " + text);
                 System.out.println();
 
-                decisionService.decision(text, modelLLM, log, logCommandEmpty);
+                decisionService.decision(text, modelLLM);
 
                 System.out.println("\n[ESCUTANDO]");
 

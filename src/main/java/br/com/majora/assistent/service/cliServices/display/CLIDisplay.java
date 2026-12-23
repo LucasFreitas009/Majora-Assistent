@@ -67,14 +67,9 @@ public class CLIDisplay {
         this.display.resize(terminal.getHeight(), terminal.getWidth());
         this.bindingReader = new BindingReader(terminal.reader());
 
-        this.originalAttributes = terminal.enterRawMode();
-        this.rawModeEnable = true;
-
-        terminal.puts(InfoCmp.Capability.keypad_xmit);
-        terminal.flush();
+        this.originalAttributes = terminal.getAttributes();
 
         configureKeyBidings();
-        registerResizeHandler();
     }
 
     public void render() {
@@ -245,6 +240,18 @@ public class CLIDisplay {
 
             rawModeEnable = false;
         }
+    }
+
+    public void initializeTerminal() {
+        terminal.enterRawMode();
+        rawModeEnable = true;
+
+        terminal.puts(InfoCmp.Capability.keypad_xmit);
+        terminal.flush();
+
+        registerResizeHandler();
+
+        display.resize(terminal.getHeight(), terminal.getWidth());
     }
 
     @PreDestroy

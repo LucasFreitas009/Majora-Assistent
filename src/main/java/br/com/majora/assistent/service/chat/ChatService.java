@@ -17,7 +17,7 @@ public class ChatService {
         this.majoraDecision = majoraDecision;
     }
 
-    public void startChat(String modelLLM, MajoraUserLog log, MajoraCommandEmptyLog logCommandEmpty) {
+    public void startChat(String modelLLM) {
 
         try(
            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -28,7 +28,7 @@ public class ChatService {
                 System.out.print("User -> ");
                 content = reader.readLine();
 
-                majoraDecision.decision(content, modelLLM, log, logCommandEmpty);
+                majoraDecision.decision(content, modelLLM);
             }
         } catch (IOException e) {
             e.printStackTrace();

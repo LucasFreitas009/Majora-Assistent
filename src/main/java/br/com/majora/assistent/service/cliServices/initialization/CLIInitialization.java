@@ -33,8 +33,9 @@ public class CLIInitialization {
         this.installationManager = installationManager;
     }
 
-    public void start() {
+    public boolean start() {
         boolean running = true;
+        boolean startupAccepted = false;
 
         input.start();
 
@@ -78,6 +79,7 @@ public class CLIInitialization {
                         List<DependencyInfo> missingDependencies = getMissingDependencies();
 
                         if(canContinue() && selectedIndex == missingDependencies.size()) {
+                            startupAccepted = true;
                             running = false;
                         } else if(selectedIndex < missingDependencies.size()) {
                             DependencyInfo selectedDependency = missingDependencies.get(selectedIndex);
@@ -98,7 +100,9 @@ public class CLIInitialization {
             dependencyExecutor.shutdownNow();
             installationExecutor.shutdown();
             input.stop();
+
         }
+            return startupAccepted;
     }
 
     private List<DependencyInfo> getMissingDependencies() {

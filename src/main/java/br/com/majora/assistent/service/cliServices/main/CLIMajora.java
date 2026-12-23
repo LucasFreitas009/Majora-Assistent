@@ -1,8 +1,10 @@
 package br.com.majora.assistent.service.cliServices.main;
 
+import br.com.majora.assistent.service.cliServices.configurations.CLIConfiguration;
 import br.com.majora.assistent.service.cliServices.conversation.CLIConversation;
 import br.com.majora.assistent.service.cliServices.display.CLIDisplay;
 import br.com.majora.assistent.service.cliServices.events.*;
+import br.com.majora.assistent.service.majoraClient.MajoraDecision;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ExecutorService;
@@ -13,13 +15,18 @@ public class CLIMajora {
     private final CLIDisplay display;
     private final CLIConversation conversation;
     private final CLIEventQueue eventQueue;
+    private final CLIConfiguration configurations;
+
+    private final MajoraDecision majoraDecision;
 
     private final ExecutorService processingExecutor = Executors.newSingleThreadExecutor();
 
-    public CLIMajora(CLIDisplay display, CLIConversation conversation, CLIEventQueue eventQueue) {
+    public CLIMajora(CLIDisplay display, CLIConversation conversation, CLIEventQueue eventQueue, MajoraDecision majoraDecision, CLIConfiguration configurations) {
         this.display = display;
         this.conversation = conversation;
         this.eventQueue = eventQueue;
+        this.majoraDecision = majoraDecision;
+        this.configurations = configurations;
     }
 
     public boolean processNextEvent() throws InterruptedException {
@@ -32,7 +39,7 @@ public class CLIMajora {
                 conversation.addUserMessage(messageEvent.message());
                 display.render();
 
-                simulateProcessing(messageEvent.message());
+                processMessage(messageEvent.message());
 
                 yield true;
             }
@@ -60,6 +67,7 @@ public class CLIMajora {
     }
 
     public void start() {
+        display.initializeTerminal();
         display.render();
         display.startKeyboardInput();
 
@@ -95,6 +103,21 @@ public class CLIMajora {
                 eventQueue.publish(new CLIErrorEvent("ERROR: simulado" + message));
             } catch(InterruptedException e) {
                 Thread.currentThread().interrupt();
+            } finally {
+                eventQueue.publish(new CLIProcessingEvent(false));
+            }
+        });
+    }
+
+    public void processMessage(String message) {
+        processingExecutor.submit(() -> {
+            eventQueue.publish(new CLIProcessingEvent(true));
+
+            try {
+                majoraDecision.decision(message, configurations.model());
+
+            } catch(Exception e) {
+                eventQueue.publish(new CLIErrorEvent(e.getMessage()));
             } finally {
                 eventQueue.publish(new CLIProcessingEvent(false));
             }
