@@ -1,4 +1,4 @@
-package br.com.majora.assistent.service.browser;
+package br.com.majora.assistent.service.tools.browser;
 
 import br.com.majora.assistent.model.request.commands.CommandResult;
 import com.microsoft.playwright.*;

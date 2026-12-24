@@ -13,6 +13,6 @@ public class MajoraRequest {
 	private String model;
 	private JsonNode format;
 	private List<Messages> messages;
-	private boolean think = true;
+	private boolean think = false;
 	private boolean stream = false;
 }

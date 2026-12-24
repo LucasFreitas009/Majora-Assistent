@@ -39,7 +39,7 @@ public class DecisionLoopBasic implements DecisionLoop{
         //System.out.println(instruction.getAction());
 
         while(!instruction.getAction().equalsIgnoreCase("noAction")) {
-            System.out.println(instruction.getAction());
+            //System.out.println(instruction.getAction());
             instruction = executor.verifyActionBasic(instruction.getAction(), content, modelLLM, instruction, commandService, majoraService, mapper);
 
             eventQueue.publish(new CLIResponseEvent(instruction.getContext()));

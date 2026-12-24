@@ -5,7 +5,7 @@ import br.com.majora.assistent.model.entitys.Interactions;
 import br.com.majora.assistent.model.request.commands.CommandInstruction;
 import br.com.majora.assistent.model.request.commands.CommandResult;
 import br.com.majora.assistent.service.CommandService;
-import br.com.majora.assistent.service.browser.BrowserService;
+import br.com.majora.assistent.service.tools.browser.BrowserService;
 import br.com.majora.assistent.service.db.DatabaseExecuteQuery;
 import br.com.majora.assistent.service.majoraClient.MajoraService;
 import br.com.majora.assistent.service.memory.MajoraMemory;
@@ -118,7 +118,7 @@ public class ExecutorService {
         }
 
         Map<String, Object> error = new HashMap<>();
-        error.put("error", "Parece que essa ação não é suportada no modo basic.");
+        error.put("error", "Ocorreu um erro ao tentar executar o comando solicitado. Caso tenho tentado acessar o banco de dados, atualmente ele está desligado ou sem conexão.");
 
         CommandResult result = new CommandResult(false, List.of(error), content);
 
